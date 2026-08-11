@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>S.A.T. IT Infrastructure Solutions - Catalog</title>
-<!-- html2pdf.js library for direct browser PDF downloading -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
   @page {
     size: A4 portrait;
@@ -510,12 +508,13 @@
 </head>
 <body>
 
-  <!-- Floating Download Action Bar for HTML Web View -->
+  <!-- Floating Download Action Bar -->
   <div class="download-bar">
     <span style="color: #fff; font-weight: 700; font-size: 10pt;">📄 S.A.T. Enterprise Catalog</span>
-    <button class="download-btn" onclick="downloadPDF()">
+    <!-- Click karne par catalog.pdf download hoga -->
+    <a href="catalog.pdf" download class="download-btn">
       📥 DOWNLOAD PDF
-    </button>
+    </a>
   </div>
 
   <div class="page-container" id="pdf-content">
@@ -818,25 +817,6 @@
     </div>
 
   </div>
-
-  <script>
-    function downloadPDF() {
-      const element = document.getElementById('pdf-content');
-      const opt = {
-        margin:       0,
-        filename:     'sat_catalog_exact_5pages.pdf',
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, logging: false },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      };
-      
-      if (typeof html2pdf !== 'undefined') {
-        html2pdf().set(opt).from(element).save();
-      } else {
-        window.print();
-      }
-    }
-  </script>
 
 </body>
 </html>
